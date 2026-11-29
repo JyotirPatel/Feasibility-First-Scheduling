@@ -1,236 +1,155 @@
 % ─────────────────────────────────────────────────────────────────
 %  AMS 560  Group 20 — Final Presentation
-%  Compile:  xelatex Group20_Presentation.tex  (run twice)
+%  Compile:  xelatex Group20_Presentation.tex
 % ─────────────────────────────────────────────────────────────────
 \documentclass[aspectratio=169,10pt]{beamer}
 
-% ── Packages ─────────────────────────────────────────────────────
+\usetheme[
+  progressbar=frametitle,
+  block=fill,
+  numbering=fraction,
+]{metropolis}
+
 \usepackage{fontspec}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usepackage{tcolorbox}
 \usepackage{fontawesome5}
-\usepackage{ragged2e}
-
-\tcbuselibrary{skins}
-\usetikzlibrary{positioning}
 
 % ── Fonts ─────────────────────────────────────────────────────────
 \setsansfont{Helvetica Neue}[
-  BoldFont       = Helvetica Neue Bold ,
-  ItalicFont     = Helvetica Neue Italic ,
-  BoldItalicFont = Helvetica Neue Bold Italic ,
+  BoldFont       = Helvetica Neue Bold,
+  ItalicFont     = Helvetica Neue Italic,
+  BoldItalicFont = Helvetica Neue Bold Italic,
 ]
 
-% ── Colour Palette ───────────────────────────────────────────────
+% ── Colour palette ────────────────────────────────────────────────
 \definecolor{navy}    {HTML}{1a237e}
-\definecolor{navy2}   {HTML}{3949ab}
 \definecolor{coral}   {HTML}{c62828}
 \definecolor{teal}    {HTML}{00695c}
 \definecolor{purple}  {HTML}{6a1b9a}
 \definecolor{amber}   {HTML}{e65100}
-\definecolor{darktext}{HTML}{1a1a2e}
+\definecolor{darktext}{HTML}{212121}
 \definecolor{greytext}{HTML}{546e7a}
 \definecolor{offwhite}{HTML}{f5f7ff}
-\definecolor{rulecol} {HTML}{cfd8dc}
-\definecolor{green}   {HTML}{2e7d32}
-\definecolor{lgreen}  {HTML}{e8f5e9}
 \definecolor{lnavy}   {HTML}{e8eaf6}
+\definecolor{lcoral}  {HTML}{ffebee}
 \definecolor{lteal}   {HTML}{e0f2f1}
 \definecolor{lpurple} {HTML}{ede7f6}
-\definecolor{lcoral}  {HTML}{ffebee}
+\definecolor{lgreen}  {HTML}{e8f5e9}
+\definecolor{green}   {HTML}{2e7d32}
 
-% ── Beamer setup ─────────────────────────────────────────────────
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}{}
-\setbeamertemplate{headline}{}
-\setbeamertemplate{frametitle}{}
-\setbeamercolor{background canvas}{bg=white}
-\setbeamercolor{normal text}{fg=darktext}
+% ── Metropolis colour overrides ───────────────────────────────────
+\setbeamercolor{normal text}        {fg=darktext, bg=white}
+\setbeamercolor{frametitle}         {fg=white,    bg=navy}
+\setbeamercolor{progress bar}       {fg=coral,    bg=navy!30}
+\setbeamercolor{title separator}    {fg=coral}
+\setbeamercolor{block title}        {fg=white,    bg=navy}
+\setbeamercolor{block body}         {fg=darktext, bg=lnavy}
+\setbeamercolor{alerted text}       {fg=coral}
+\setbeamercolor{structure}          {fg=navy}
 
-% ── Shared TikZ chrome (top bar + title + rule + bottom bar) ──────
-% Args: #1 slide n/3, #2 title, #3 subtitle
-\newcommand{\chrome}[3]{%
-  \begin{tikzpicture}[remember picture,overlay]
-    \fill[navy](current page.north west)
-      rectangle([yshift=-0.40cm]current page.north east);
-    \node[anchor=west,text=white!55!navy,font=\tiny\bfseries,
-          xshift=0.55cm,yshift=-0.20cm] at(current page.north west)
-      {AMS 560 \enspace·\enspace Group 20 \enspace·\enspace Fall 2026};
-    \node[anchor=east,text=white,font=\footnotesize\bfseries,
-          xshift=-0.55cm,yshift=-0.20cm] at(current page.north east){#1};
-    \node[anchor=north west,text=darktext,font=\large\bfseries,
-          text width=14cm,xshift=0.55cm,yshift=-0.65cm]
-      at(current page.north west){#2};
-    \node[anchor=north west,text=greytext,font=\small,
-          text width=14cm,xshift=0.55cm,yshift=-1.00cm]
-      at(current page.north west){#3};
-    \draw[navy,line width=2pt]
-      ([xshift=0.55cm,yshift=-1.17cm]current page.north west)
-      --([xshift=-0.55cm,yshift=-1.17cm]current page.north east);
-    \fill[navy](current page.south west)
-      rectangle([yshift=0.24cm]current page.south east);
-    \node[anchor=west,text=white!45!navy,font=\tiny,
-          text width=14cm,xshift=0.55cm,yshift=0.12cm]
-      at(current page.south west)
-      {Change-Aware, Feasibility-First Scheduling for AI Inference
-       across Geo-Distributed Nodes\enspace·\enspace Due Nov 30, 2026};
-  \end{tikzpicture}%
+% ── Custom footer ─────────────────────────────────────────────────
+\setbeamertemplate{frame footer}{%
+  \tiny\color{greytext}%
+  Change-Aware, Feasibility-First Scheduling for AI Inference%
 }
 
-% ── Number badge (preamble — avoids beamer # conflict) ───────────
-\newcommand{\nbadge}[2]{%
-  \begin{tcolorbox}[enhanced,nobeforeafter,tcbox raise base,
-      boxsep=0pt,left=0pt,right=0pt,top=0pt,bottom=0pt,
-      colback=#2,colframe=#2,width=1.2em,height=1.2em,arc=1.2em,
-      valign=center,halign=center,fontupper=\bfseries\scriptsize\color{white}]
-    #1
-  \end{tcolorbox}%
+% ── Slide-2 member entry (preamble — NEVER define #n macros inside frames) ──
+% #1 label  #2 accentcol  #3 role  #4 description  #5 rowbg
+\newcommand{\mentry}[5]{%
+  \noindent
+  \colorbox{#5}{\parbox[t][0.87cm][t]{\dimexpr\textwidth-2\fboxsep}{%
+    \vspace{2pt}%
+    \textcolor{#2}{\textbf{#1}}\quad
+    {\tiny\color{greytext}#3}\hfill
+    \colorbox{lgreen}{\tiny\color{green}\bfseries\faCheck\;Done}%
+    \par\vspace{1pt}%
+    {\footnotesize\color{darktext}#4}%
+    \vspace{2pt}%
+  }}%
+  \vspace{1pt}%
 }
 
-% ── Done badge ────────────────────────────────────────────────────
-\newcommand{\donebadge}{%
-  \begin{tcolorbox}[enhanced,nobeforeafter,tcbox raise base,
-      boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,
-      colback=lgreen,colframe=green,arc=6pt,boxrule=0.5pt,
-      fontupper=\bfseries\tiny\color{green}]
-    \faCheck\;Done
-  \end{tcolorbox}%
-}
-
-% ── Member row (preamble — #n args must NOT be inside a frame) ────
-% #1 num  #2 accentcolor  #3 name  #4 role  #5 line1  #6 line2  #7 bg
-\newcommand{\mrow}[7]{%
-  \begin{tcolorbox}[enhanced,sharp corners,arc=0pt,
-      boxrule=0pt,colback=#7,colframe=#7,
-      borderline west={3pt}{0pt}{#2},
-      left=6pt,right=5pt,top=2pt,bottom=2pt,
-      sidebyside,sidebyside align=top,
-      lefthand width=2.9cm,sidebyside gap=4pt]
-    \nbadge{#1}{#2}\hspace{5pt}%
-    \begin{minipage}[t]{1.8cm}
-      {\footnotesize\bfseries\color{#2}#3}\\[0pt]
-      {\tiny\color{greytext}#4}
-    \end{minipage}
-  \tcblower
-    {\footnotesize\bfseries\color{darktext}#5}\\[1pt]
-    {\tiny\color{greytext}#6}\\[1pt]
-    \hfill\donebadge
-  \end{tcolorbox}%
-  \vspace{0.5pt}%
-}
-
-% ═════════════════════════════════════════════════════════════════
+% ─────────────────────────────────────────────────────────────────
 \begin{document}
 
 % ─────────────────────────────────────────────────────────────────
 %  SLIDE 1 — Gap Statement & Project Objectives
 % ─────────────────────────────────────────────────────────────────
-\begin{frame}[t]
-\chrome{1\,/\,3}{Gap Statement \& Project Objectives}%
-  {What existing AI inference schedulers miss --- and what we built}
+\begin{frame}{Gap Statement \& Project Objectives}
+  \framesubtitle{What existing AI inference schedulers miss — and what we built}
 
-% Navy left panel (from below TikZ rule to above bottom bar)
-\begin{tikzpicture}[remember picture,overlay]
-  \fill[navy]
-    ([xshift=0cm,yshift=-1.19cm]current page.north west)
-    rectangle
-    ([xshift=5.6cm,yshift=0.24cm]current page.south west);
-\end{tikzpicture}
+  \begin{columns}[T,onlytextwidth]
 
-\vspace{1.32cm}
+    %% LEFT — Problem
+    \begin{column}{0.46\textwidth}
+      {\small\bfseries\color{coral}THE PROBLEM}\vspace{4pt}\par
+      \textcolor{coral}{\faTimesCircle}\;
+        {\small\bfseries No hard-rule safety gate}\par
+        {\footnotesize\color{greytext}
+          Routers (vLLM, Orca) choose nodes purely on latency or
+          load — no check for power, temperature, or KV-cache.\par}
+      \vspace{6pt}
+      \textcolor{coral}{\faTimesCircle}\;
+        {\small\bfseries No online adaptation}\par
+        {\footnotesize\color{greytext}
+          Static routing — no reaction to burst traffic,
+          thermal throttle, outages, or price shifts.\par}
+      \vspace{6pt}
+      \textcolor{coral}{\faTimesCircle}\;
+        {\small\bfseries No end-to-end benchmark}\par
+        {\footnotesize\color{greytext}
+          No public suite combining simulator, feasibility layer,
+          and adaptive policy across all change types.\par}
+    \end{column}
 
-\begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.04\textwidth}\end{column}
 
-%% LEFT — The Problem
-\begin{column}{0.408\textwidth}
-  \vspace{0.08cm}
-  {\tiny\bfseries\color{coral!75!white}\MakeUppercase{The Problem}}\par
-  \vspace{0.14cm}
+    %% RIGHT — Solution
+    \begin{column}{0.50\textwidth}
+      {\small\bfseries\color{teal}OUR SOLUTION}\vspace{4pt}\par
+      \textcolor{teal}{\faCheckCircle}\;
+        {\small\bfseries Feasibility Filter — 5 hard rules}\par
+        {\footnotesize\color{greytext}
+          Node status, model loaded, KV-cache headroom,
+          power $\geq$2 kW, temp $<$85\,°C. Gate before routing.\par}
+      \vspace{6pt}
+      \textcolor{teal}{\faCheckCircle}\;
+        {\small\bfseries Sliding-Window LinUCB (W\,=\,500)}\par
+        {\footnotesize\color{greytext}
+          14-feature context + per-node forgetting window.
+          Adapts at speed of change, not speed of data.\par}
+      \vspace{6pt}
+      \textcolor{teal}{\faCheckCircle}\;
+        {\small\bfseries Full 6-Scenario Evaluation Suite}\par
+        {\footnotesize\color{greytext}
+          SimPy · 5 GPU nodes · S1--S6 · 10 seeds each.
+          Seed-locked pairing; identical workload per policy.\par}
+    \end{column}
 
-  \textcolor{coral!70!white}{\footnotesize\faTimesCircle}\;
-  {\small\bfseries\color{white}No hard-rule safety gate}\par
-  {\tiny\color{white!50!navy}
-   Existing routers choose nodes purely on latency or load.\par
-   No check for power limits, temperature, or KV-cache.\par}
-  \vspace{0.20cm}
-
-  \textcolor{coral!70!white}{\footnotesize\faTimesCircle}\;
-  {\small\bfseries\color{white}No online adaptation}\par
-  {\tiny\color{white!50!navy}
-   Routing is static — does not react to burst traffic,\par
-   thermal throttle, outages, or price shifts.\par}
-  \vspace{0.20cm}
-
-  \textcolor{coral!70!white}{\footnotesize\faTimesCircle}\;
-  {\small\bfseries\color{white}No end-to-end benchmark}\par
-  {\tiny\color{white!50!navy}
-   No public suite combines simulator + feasibility layer\par
-   + adaptive policy across all major change types.\par}
-\end{column}
-
-%% spacer
-\begin{column}{0.025\textwidth}\end{column}
-
-%% RIGHT — Our Solution
-\begin{column}{0.567\textwidth}
-  \vspace{0.08cm}
-  {\tiny\bfseries\color{teal}\MakeUppercase{Our Solution}}\par
-  \vspace{0.14cm}
-
-  \textcolor{teal}{\footnotesize\faCheckCircle}\;
-  {\small\bfseries\color{darktext}Feasibility Filter --- 5 hard rules}\par
-  {\tiny\color{greytext}
-   Node status, model loaded, KV-cache headroom, power $\geq$2 kW,\par
-   temp $<$85\,°C. Checked before every routing decision.\par}
-  \vspace{0.20cm}
-
-  \textcolor{teal}{\footnotesize\faCheckCircle}\;
-  {\small\bfseries\color{darktext}Sliding-Window LinUCB (W\,=\,500)}\par
-  {\tiny\color{greytext}
-   14-feature context vector + per-node forgetting window.\par
-   Adapts at the speed of change, not speed of data.\par}
-  \vspace{0.20cm}
-
-  \textcolor{teal}{\footnotesize\faCheckCircle}\;
-  {\small\bfseries\color{darktext}Full 6-Scenario Evaluation Suite}\par
-  {\tiny\color{greytext}
-   SimPy · 5 GPU nodes · S1--S6 · 10 seeds each.\par
-   Seed-locked pairing ensures identical workloads per policy.\par}
-\end{column}
-
-\end{columns}
+  \end{columns}
 \end{frame}
 
 
 % ─────────────────────────────────────────────────────────────────
 %  SLIDE 2 — Deliverables & Progress
 % ─────────────────────────────────────────────────────────────────
-\begin{frame}[t,shrink=5]
-\chrome{2\,/\,3}{Deliverables \& Progress}%
-  {Five team members --- five integrated pipeline components --- all complete}
+\begin{frame}{Deliverables \& Progress}
+  \framesubtitle{Five team members — five integrated pipeline components — all complete}
 
-\vspace{1.32cm}
+  \mentry{01 · Parikshit}{navy}{Simulator}%
+    {SimPy simulator · 5 GPU nodes (2×H100, 3×A100) · 6 scenarios · 122 unit tests all passing}{offwhite}
 
-\mrow{01}{navy}{Parikshit}{Simulator}%
-  {SimPy simulator --- 5 GPU nodes (2×H100, 3×A100) --- 6 scenario traces}%
-  {Telemetry schema v1 · per-request true-state audit · 122 unit tests all passing}{offwhite}
+  \mentry{02 · Krupesh}{teal}{Router Engine}%
+    {FastAPI service · 18-col decision-log · policy registry (jyotir:*, sur:*) · integration adapter}{white}
 
-\mrow{02}{teal}{Krupesh}{Router Engine}%
-  {FastAPI routing service · 18-column decision-log format · policy registry}%
-  {jyotir:* and sur:* policy families · integration adapter · end-to-end test scripts}{white}
+  \mentry{03 · Jyotir}{purple}{Filter + Baselines}%
+    {5-rule feasibility filter · YAML thresholds · 28 edge-case tests · 360-run baseline grid: all ok}{offwhite}
 
-\mrow{03}{purple}{Jyotir}{Filter + Baselines}%
-  {5-rule feasibility filter with YAML thresholds · 28 edge-case tests all passing}%
-  {6 baseline policies · 360-run baseline decision-log grid (all 360 runs: ok)}{offwhite}
+  \mentry{04 · Sur}{amber}{Adaptive Policy}%
+    {SW-LinUCB (W=500, $\alpha$=1) · 14-feature context · 1,350-run sweep · 0 hard-rule violations}{white}
 
-\mrow{04}{amber}{Sur}{Adaptive Policy}%
-  {SW-LinUCB (W=500, $\alpha$=1) · 14-feature context vector · YAML reward config}%
-  {1,350-run window sweep · W=500 selected · 0 hard-rule violations logged}{white}
-
-\mrow{05}{coral}{Riya}{Evaluation}%
-  {Full pipeline runner · 600 runs (10 policies × 6 scenarios × 10 seeds)}%
-  {Bootstrap CIs · recovery metrics · CI figures · 0 pairing mismatches}{offwhite}
+  \mentry{05 · Riya}{coral}{Evaluation}%
+    {600 runs (10 policies × 6 scenarios × 10 seeds) · Bootstrap CIs · 0 pairing mismatches}{offwhite}
 
 \end{frame}
 
@@ -238,86 +157,85 @@
 % ─────────────────────────────────────────────────────────────────
 %  SLIDE 3 — How Deliverables Close the Gap
 % ─────────────────────────────────────────────────────────────────
-\begin{frame}[t,shrink=5]
-\chrome{3\,/\,3}{How These Deliverables Close the Gap}%
-  {Performance improvement and novelty over existing baselines}
+\begin{frame}{How These Deliverables Close the Gap}
+  \framesubtitle{Performance results and novelty over existing baselines}
 
-\vspace{1.32cm}
+  %% 4 stat boxes
+  \begin{columns}[T,onlytextwidth]
 
-%% ── 4 stat cards in ONE horizontal row ───────────────────────
-\begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.235\textwidth}
+      \colorbox{lnavy}{\parbox[t][1.6cm]{\dimexpr\linewidth-2\fboxsep\relax}{%
+        \centering\vspace{4pt}%
+        {\fontsize{22}{22}\selectfont\bfseries\color{navy}+24.5\%}\par\vspace{2pt}%
+        {\tiny\bfseries\color{navy}GOODPUT GAIN}\par%
+        {\tiny\color{greytext}vs all-baseline avg}%
+        \vspace{4pt}%
+      }}
+    \end{column}\hfill
 
-\begin{column}{0.245\textwidth}
-  \begin{tcolorbox}[enhanced,arc=5pt,boxrule=1pt,
-      colback=lnavy,colframe=navy,
-      left=6pt,right=6pt,top=4pt,bottom=4pt]
-    {\fontsize{24}{24}\selectfont\bfseries\color{navy}+24.5\%}\par\vspace{2pt}
-    {\tiny\bfseries\color{navy}\MakeUppercase{Goodput Gain}}\par
-    {\tiny\color{navy2}SW-LinUCB vs baseline avg\\74.83 vs 60.13 req/s}
-  \end{tcolorbox}
-\end{column}
+    \begin{column}{0.235\textwidth}
+      \colorbox{lteal}{\parbox[t][1.6cm]{\dimexpr\linewidth-2\fboxsep\relax}{%
+        \centering\vspace{4pt}%
+        {\fontsize{22}{22}\selectfont\bfseries\color{teal}74.83}\par\vspace{2pt}%
+        {\tiny\bfseries\color{teal}REQ/S AVERAGE}\par%
+        {\tiny\color{greytext}across 6 scenarios}%
+        \vspace{4pt}%
+      }}
+    \end{column}\hfill
 
-\begin{column}{0.245\textwidth}
-  \begin{tcolorbox}[enhanced,arc=5pt,boxrule=1pt,
-      colback=lteal,colframe=teal,
-      left=6pt,right=6pt,top=4pt,bottom=4pt]
-    {\fontsize{24}{24}\selectfont\bfseries\color{teal}74.83}\par\vspace{2pt}
-    {\tiny\bfseries\color{teal}\MakeUppercase{req/s Average}}\par
-    {\tiny\color{teal}SW-LinUCB across 6 scenarios\\Oracle ceiling: 77.34}
-  \end{tcolorbox}
-\end{column}
+    \begin{column}{0.235\textwidth}
+      \colorbox{lpurple}{\parbox[t][1.6cm]{\dimexpr\linewidth-2\fboxsep\relax}{%
+        \centering\vspace{4pt}%
+        {\fontsize{22}{22}\selectfont\bfseries\color{purple}91.85}\par\vspace{2pt}%
+        {\tiny\bfseries\color{purple}REQ/S S2 BURST}\par%
+        {\tiny\color{greytext}context vs 55.72 without}%
+        \vspace{4pt}%
+      }}
+    \end{column}\hfill
 
-\begin{column}{0.245\textwidth}
-  \begin{tcolorbox}[enhanced,arc=5pt,boxrule=1pt,
-      colback=lpurple,colframe=purple,
-      left=6pt,right=6pt,top=4pt,bottom=4pt]
-    {\fontsize{24}{24}\selectfont\bfseries\color{purple}91.85}\par\vspace{2pt}
-    {\tiny\bfseries\color{purple}\MakeUppercase{req/s S2 Burst}}\par
-    {\tiny\color{purple}Context vs 55.72 without\\+65\% — context critical}
-  \end{tcolorbox}
-\end{column}
+    \begin{column}{0.235\textwidth}
+      \colorbox{lcoral}{\parbox[t][1.6cm]{\dimexpr\linewidth-2\fboxsep\relax}{%
+        \centering\vspace{4pt}%
+        {\fontsize{22}{22}\selectfont\bfseries\color{coral}$-$64\%}\par\vspace{2pt}%
+        {\tiny\bfseries\color{coral}VIOLATIONS}\par%
+        {\tiny\color{greytext}0.009 vs 0.025 rate}%
+        \vspace{4pt}%
+      }}
+    \end{column}
 
-\begin{column}{0.245\textwidth}
-  \begin{tcolorbox}[enhanced,arc=5pt,boxrule=1pt,
-      colback=lcoral,colframe=coral,
-      left=6pt,right=6pt,top=4pt,bottom=4pt]
-    {\fontsize{24}{24}\selectfont\bfseries\color{coral}$-$64\%}\par\vspace{2pt}
-    {\tiny\bfseries\color{coral}\MakeUppercase{Fewer Violations}}\par
-    {\tiny\color{coral}With filter: 0.009 rate\\Without filter: 0.025}
-  \end{tcolorbox}
-\end{column}
+  \end{columns}
 
-\end{columns}
+  \vspace{6pt}
 
-\vspace{4pt}
-{\color{rulecol}\rule{\textwidth}{0.5pt}}
-\vspace{4pt}
-
-%% ── gap-closure bullets (2 × 2) ──────────────────────────────
-\begin{columns}[T]
-\begin{column}{0.49\textwidth}
-  \textcolor{navy}{\small\faCircle[regular]}\;
-  {\small\bfseries Filter closes Gap~1}\par
-  {\footnotesize\color{greytext}Hard-rule gate fires before policy —
-   unsafe nodes never receive a request.\par}
-  \vspace{5pt}
-  \textcolor{teal}{\small\faCircle[regular]}\;
-  {\small\bfseries SW-LinUCB closes Gap~2}\par
-  {\footnotesize\color{greytext}Online forgetting adapts to change events —
-   +24.5\% over all-baseline average.\par}
-\end{column}
-\begin{column}{0.49\textwidth}
-  \textcolor{coral}{\small\faCircle[regular]}\;
-  {\small\bfseries Benchmark closes Gap~3}\par
-  {\footnotesize\color{greytext}6-scenario suite gives reproducible,
-   seed-locked, end-to-end evaluation.\par}
-  \vspace{5pt}
-  \textcolor{purple}{\small\faCircle[regular]}\;
-  {\small\bfseries Novel contribution}\par
-  {\footnotesize\color{greytext}First: hard-rule gate + online forgetting
-   + reproducible 6-scenario benchmark.\par}
-\end{column}
-\end{columns}
+  %% Gap closure bullets
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textcolor{navy}{\small\faCircle[regular]}\;
+        {\small\bfseries Filter closes Gap~1}\par
+        {\footnotesize\color{greytext}
+          Hard-rule gate fires before policy —
+          unsafe nodes never receive a request.\par}
+      \vspace{4pt}
+      \textcolor{teal}{\small\faCircle[regular]}\;
+        {\small\bfseries SW-LinUCB closes Gap~2}\par
+        {\footnotesize\color{greytext}
+          Online forgetting adapts to change events —
+          +24.5\% over all-baseline average.\par}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textcolor{coral}{\small\faCircle[regular]}\;
+        {\small\bfseries Benchmark closes Gap~3}\par
+        {\footnotesize\color{greytext}
+          6-scenario suite: reproducible, seed-locked,
+          end-to-end evaluation across change types.\par}
+      \vspace{4pt}
+      \textcolor{purple}{\small\faCircle[regular]}\;
+        {\small\bfseries Novel contribution}\par
+        {\footnotesize\color{greytext}
+          First: hard-rule gate + online forgetting
+          + 6-scenario benchmark, combined.\par}
+    \end{column}
+  \end{columns}
 
 \end{frame}
 
